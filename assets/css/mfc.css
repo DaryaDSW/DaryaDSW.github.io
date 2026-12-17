@@ -507,15 +507,18 @@
 
 /* ---------- Footer operator ---------- */
 .footer__operator {
-  margin-top: 20px;
+  margin-top: 22px;
   padding-top: 16px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 12.5px;
-  line-height: 1.6;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(147, 142, 131, 0.55);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  text-align: center;
 }
-.footer__operator a { color: var(--text-2); text-decoration: none; border-bottom: 1px dotted rgba(255, 255, 255, 0.25); }
-.footer__operator a:hover { color: var(--accent); }
+.footer__operator a { color: inherit; text-decoration: none; }
+.footer__operator a:hover { color: rgba(240, 180, 99, 0.75); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1120px) {
@@ -579,7 +582,7 @@
   .mf-price__note { flex: 1 1 100%; }
   .mf-addr { flex-wrap: wrap; }
   .mf-addr__val { margin-left: auto; }
-  .mf-footer .footer__operator { font-size: 12px; }
+  .footer__operator { font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
