@@ -24,8 +24,9 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=2">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png?v=2">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261219a">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261219c">
   <link rel="stylesheet" href="../assets/css/mfc.css?v=20261219a">
+  <link rel="stylesheet" href="../assets/css/ads.css?v=20261219b">
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
       (function(m,e,t,r,i,k,a){
@@ -54,11 +55,12 @@
         </span>
       </a>
 
-      <nav class="nav" id="primary-nav" aria-label="Навигация по странице">
-        <a class="nav__link" href="#about">О рекламе</a>
-        <a class="nav__link" href="#formats">Форматы</a>
-        <a class="nav__link" href="#prices">Цены</a>
-        <a class="nav__link" href="#addresses">Адреса</a>
+      <nav class="nav" id="primary-nav" aria-label="Основная навигация">
+        <a class="nav__link" href="../index.html">Главная</a>
+        <a class="nav__link" href="../index.html#works">Портфолио</a>
+        <a class="nav__link" href="../index.html#services">Услуги и цены</a>
+        <a class="nav__link is-active" href="#top" aria-current="page">Реклама в МФЦ</a>
+        <a class="nav__link" href="../reklama/">Разместить рекламу</a>
         <a class="nav__link" href="#contacts">Контакты</a>
       </nav>
 
@@ -78,7 +80,7 @@
             <h1 class="hero__title reveal" style="--d:.06s">Ваша реклама <em>в МФЦ</em> «Мои документы»</h1>
             <p class="hero__lead reveal" style="--d:.12s">Оператор видеосток и настенных рекламных конструкций в МФЦ «Мои документы». Яркий динамичный экран в зоне ожидания постоянно обращает на себя внимание, пока посетители ждут своей очереди.</p>
             <div class="hero__actions reveal" style="--d:.18s">
-              <a class="btn btn--primary" href="#contacts">
+              <a class="btn btn--primary" href="#zayavka">
                 Обсудить размещение
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
@@ -456,6 +458,81 @@
       </div>
     </section>
 
+    <!-- ================= ORDER FORM ================= -->
+    <section class="section ads-form-section section--alt" id="zayavka">
+      <div class="container">
+        <div class="ads-form-grid">
+          <div class="ads-info reveal">
+            <p class="eyebrow">Заявка</p>
+            <h2 class="section-title">Заказать размещение</h2>
+            <p class="ads-info__lead">Заполните форму — специалисты студии свяжутся с вами, подберут города и срок размещения, подготовят ролик и запустят кампанию в любой день.</p>
+            <ul class="ads-info__points">
+              <li>Подбор городов и срока размещения</li>
+              <li>Ролик 30 секунд — в подарок от 3 месяцев</li>
+              <li>Ответ в удобном мессенджере или по почте</li>
+            </ul>
+          </div>
+          <div class="ads-form-card reveal" style="--d:.08s">
+<form class="ads-form" id="lead-form" novalidate>
+              <div class="ads-field">
+                <span class="ads-label" id="who-label">Кто вы? <i>*</i></span>
+                <div class="ads-who" role="radiogroup" aria-labelledby="who-label">
+                  <label class="ads-who__opt">
+                    <input type="radio" name="who" value="Частное лицо" checked>
+                    <span>Частное лицо</span>
+                  </label>
+                  <label class="ads-who__opt">
+                    <input type="radio" name="who" value="Компания / рекламное агентство">
+                    <span>Компания / рекламное агентство</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="ads-row">
+                <label class="ads-field">
+                  <span class="ads-label">Имя <i>*</i></span>
+                  <input class="ads-input" type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required>
+                </label>
+                <label class="ads-field">
+                  <span class="ads-label">Телефон или e-mail <i>*</i></span>
+                  <input class="ads-input" type="text" name="contact" placeholder="Куда с вами связаться" required>
+                </label>
+              </div>
+
+              <label class="ads-field">
+                <span class="ads-label">Город или адрес МФЦ</span>
+                <input class="ads-input" type="text" name="city" placeholder="Например, Красногорск или Люберцы">
+              </label>
+
+              <label class="ads-field">
+                <span class="ads-label">Комментарий</span>
+                <textarea class="ads-input ads-textarea" name="message" rows="3" placeholder="Задача, срок размещения, пожелания"></textarea>
+              </label>
+
+              <label class="ads-consent">
+                <input type="checkbox" name="consent" required>
+                <span>Согласен(-на) на обработку персональных данных</span>
+              </label>
+
+              <p class="ads-error" id="form-error" role="alert" hidden></p>
+
+              <div class="ads-form-actions">
+                <button class="btn btn--primary ads-submit" type="submit" id="submit-btn">Отправить заявку</button>
+                <a class="btn btn--ghost" id="mailto-fallback" href="#" hidden>Открыть письмо</a>
+              </div>
+              <p class="ads-form-note">Заявка поступит на почту студии. Если автоматическая отправка не сработает, откроется письмо в почтовой программе.</p>
+            </form>
+
+            <div class="ads-success" id="form-success" hidden>
+              <h3>Заявка отправлена!</h3>
+              <p>Специалисты студии свяжутся с вами в ближайшее время. Спасибо за интерес к размещению рекламы в МФЦ «Мои документы».</p>
+              <button class="btn btn--ghost" type="button" id="reset-form">Отправить ещё одну заявку</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= CONTACTS ================= -->
     <section class="section contact" id="contacts">
       <div class="container">
@@ -509,6 +586,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=20261219a"></script>
+  <script src="../assets/js/main.js?v=20261219c"></script>
+  <script src="../assets/js/ads.js?v=20261219b"></script>
 </body>
 </html>
