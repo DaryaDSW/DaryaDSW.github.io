@@ -36,28 +36,50 @@
       a.addEventListener('click', closeNav);
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 980) closeNav();
+      if (window.getComputedStyle(navToggle).display === 'none') closeNav();
     });
   }
 
-  /* ---------- Scroll spy ---------- */
+  /* ---------- Scroll spy (только якоря текущей страницы) ---------- */
   var navLinks = nav ? Array.prototype.slice.call(nav.querySelectorAll('.nav__link')) : [];
-  var spySections = navLinks
-    .map(function (l) { return document.querySelector(l.getAttribute('href')); })
-    .filter(Boolean);
+  var pageLink = nav ? nav.querySelector('.nav__link[aria-current="page"]') : null;
+  var spyLinks = navLinks.filter(function (link) {
+    var href = link.getAttribute('href') || '';
+    return href.charAt(0) === '#' && link !== pageLink;
+  });
+  var spyItems = spyLinks
+    .map(function (link) {
+      return { link: link, section: document.getElementById((link.getAttribute('href') || '').slice(1)) };
+    })
+    .filter(function (item) { return item.section; });
 
-  if ('IntersectionObserver' in window && spySections.length) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var id = '#' + entry.target.id;
-        navLinks.forEach(function (link) {
-          link.classList.toggle('is-active', link.getAttribute('href') === id);
-        });
-      });
-    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
-    spySections.forEach(function (section) { spy.observe(section); });
+  function updateSpy() {
+    if (!navLinks.length) return;
+    var marker = window.scrollY + window.innerHeight * 0.42;
+    var current = null;
+    spyItems.forEach(function (item) {
+      var top = item.section.getBoundingClientRect().top + window.scrollY;
+      if (top <= marker) current = item.link;
+    });
+    spyLinks.forEach(function (link) {
+      link.classList.toggle('is-active', link === current);
+    });
+    if (pageLink) pageLink.classList.toggle('is-active', !current);
   }
+
+  var spyTicking = false;
+  function onSpyScroll() {
+    if (spyTicking) return;
+    spyTicking = true;
+    window.requestAnimationFrame(function () {
+      spyTicking = false;
+      updateSpy();
+    });
+  }
+  window.addEventListener('scroll', onSpyScroll, { passive: true });
+  window.addEventListener('resize', onSpyScroll);
+  window.addEventListener('load', updateSpy);
+  updateSpy();
 
   /* ---------- Reveal on scroll ---------- */
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));

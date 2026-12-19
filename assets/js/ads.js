@@ -90,7 +90,7 @@
       'Город или адрес МФЦ: ' + (data.city || '—'),
       'Комментарий: ' + (data.message || '—'),
       '',
-      'Отправлено с сайта dsw-reklama.ru/reklama/'
+      'Отправлено с сайта ' + location.hostname + location.pathname
     ].join('\r\n');
     return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
