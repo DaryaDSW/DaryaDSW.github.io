@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="DSW — студия дизайна">
+  <defs>
+    <linearGradient id="dswGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbdc9a"/>
+      <stop offset="0.5" stop-color="#f4b660"/>
+      <stop offset="1" stop-color="#ef8747"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="31" fill="url(#dswGrad)"/>
+  <path d="M44 33h10c18 0 30 10.5 30 27S72 87 54 87H44a6 6 0 0 1-6-6V39a6 6 0 0 1 6-6z" fill="#18120d"/>
+  <path d="M53.5 46.5 73 60 53.5 73.5z" fill="url(#dswGrad)" stroke="url(#dswGrad)" stroke-width="5" stroke-linejoin="round"/>
+</svg>
