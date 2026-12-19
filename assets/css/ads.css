@@ -247,20 +247,32 @@
   padding: 14px 16px;
   border: 1px solid var(--line-strong);
   border-radius: 14px;
-  background: rgba(10, 10, 12, 0.55);
+  background-color: rgba(10, 10, 12, 0.55);
   color: var(--text);
   font: inherit;
   font-size: 15px;
   line-height: 1.4;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 .ads-input::placeholder { color: rgba(147, 142, 131, 0.75); }
 .ads-input:focus {
   border-color: rgba(240, 180, 99, 0.7);
   box-shadow: 0 0 0 4px rgba(240, 180, 99, 0.12);
-  background: rgba(10, 10, 12, 0.8);
+  background-color: rgba(10, 10, 12, 0.8);
 }
+.ads-select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23f0b463' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 17px center;
+  background-size: 12px 8px;
+  cursor: pointer;
+  color-scheme: dark;
+}
+.ads-select option { background-color: #15151a; color: var(--text); }
 .ads-input.is-invalid { border-color: rgba(255, 120, 100, 0.75); box-shadow: 0 0 0 4px rgba(255, 120, 100, 0.1); }
 textarea.ads-input { resize: vertical; min-height: 96px; }
 
