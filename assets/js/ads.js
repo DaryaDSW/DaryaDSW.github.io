@@ -59,6 +59,18 @@
   var messageInput = form.elements.message;
   var consentInput = form.elements.consent;
 
+  function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+  }
+
+  function isValidPhone(value) {
+    if (!/^[+\d\s()\-]+$/.test(value)) return false;
+    var digits = value.replace(/\D/g, '');
+    if (digits.length === 11 && (digits.charAt(0) === '7' || digits.charAt(0) === '8')) return true;
+    if (digits.length === 10 && /^[3489]/.test(digits)) return true;
+    return false;
+  }
+
   function setError(text) {
     if (text) {
       errorBox.textContent = text;
@@ -133,6 +145,12 @@
       setError('Укажите телефон или e-mail для связи.');
       return;
     }
+    if (!isValidEmail(data.contact) && !isValidPhone(data.contact)) {
+      contactInput.classList.add('is-invalid');
+      contactInput.focus();
+      setError('Укажите корректный телефон (например, +7 900 000-00-00) или e-mail (например, name@mail.ru).');
+      return;
+    }
     if (!consentInput.checked) {
       consentInput.classList.add('is-invalid');
       consentInput.focus();
@@ -185,6 +203,10 @@
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
       });
+  });
+
+  contactInput.addEventListener('input', function () {
+    contactInput.classList.remove('is-invalid');
   });
 
   if (resetBtn) {
