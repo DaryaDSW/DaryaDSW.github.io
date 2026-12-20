@@ -5,6 +5,13 @@
 
   var EMAIL = 'daxadronova@yandex.ru';
   var ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;
+  var METRIKA_ID = 115173753;
+
+  function reachGoal(name) {
+    if (typeof window.ym === 'function') {
+      try { window.ym(METRIKA_ID, 'reachGoal', name); } catch (e) {}
+    }
+  }
 
   /* ---------- Табы прайса + синхронизация с вопросом «Кто вы?» ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-price-tab]'));
@@ -69,6 +76,30 @@
     if (digits.length === 11 && (digits.charAt(0) === '7' || digits.charAt(0) === '8')) return true;
     if (digits.length === 10 && /^[3489]/.test(digits)) return true;
     return false;
+  }
+
+  /* Маска телефона: +7 (999) 123-45-67. Если в поле вводят e-mail — не трогаем. */
+  function formatPhone(value) {
+    var digits = value.replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.charAt(0) === '8') digits = '7' + digits.slice(1);
+    if (digits.charAt(0) !== '7') digits = '7' + digits;
+    digits = digits.slice(0, 11);
+    var out = '+7';
+    if (digits.length > 1) out += ' (' + digits.slice(1, 4);
+    if (digits.length >= 5) out += ') ' + digits.slice(4, 7);
+    if (digits.length >= 8) out += '-' + digits.slice(7, 9);
+    if (digits.length >= 10) out += '-' + digits.slice(9, 11);
+    return out;
+  }
+
+  function applyPhoneMask() {
+    var raw = contactInput.value;
+    if (!raw.trim() || !/^[+\d\s()\-]+$/.test(raw)) return;
+    var formatted = formatPhone(raw);
+    if (formatted === raw) return;
+    contactInput.value = formatted;
+    try { contactInput.setSelectionRange(formatted.length, formatted.length); } catch (e) {}
   }
 
   function setError(text) {
@@ -167,7 +198,17 @@
       'Комментарий': data.message || '—',
       '_subject': 'Заявка на размещение рекламы — ' + data.who + ' — ' + data.name,
       '_template': 'table',
-      '_captcha': 'false'
+      '_captcha': 'false',
+      '_autoresponse': [
+        'Здравствуйте!',
+        '',
+        'Ваша заявка на размещение рекламы в МФЦ «Мои документы» получена. Специалист студии Diz studio webkos свяжется с вами в ближайшее время.',
+        '',
+        'Это письмо отправлено автоматически, отвечать на него не нужно.',
+        '',
+        'С уважением,',
+        'Diz studio webkos'
+      ].join('\n')
     };
 
     var originalText = submitBtn.textContent;
@@ -190,6 +231,7 @@
         if (timer) clearTimeout(timer);
         var ok = json && (json.success === true || json.success === 'true' || json.success === 'True');
         if (ok) {
+          reachGoal('zayavka');
           showSuccess();
         } else {
           showFallback(mailto);
@@ -207,6 +249,7 @@
 
   contactInput.addEventListener('input', function () {
     contactInput.classList.remove('is-invalid');
+    applyPhoneMask();
   });
 
   if (resetBtn) {

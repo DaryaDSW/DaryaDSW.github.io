@@ -274,6 +274,24 @@
     }, { passive: true });
   }
 
+  /* ---------- Метрика: цели на клики по контактам ---------- */
+  function metrikaGoal(name) {
+    if (typeof window.ym === 'function') {
+      try { window.ym(115173753, 'reachGoal', name); } catch (e) {}
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('max.ru') !== -1) metrikaGoal('klik_max');
+    else if (href.indexOf('t.me') !== -1 || href.indexOf('telegram') !== -1) metrikaGoal('klik_telegram');
+    else if (href.indexOf('mailto:') === 0) metrikaGoal('klik_email');
+    else if (href.indexOf('forms.yandex.ru') !== -1) metrikaGoal('zakaz_rolika');
+    else if (href.indexOf('vk.ru') !== -1 || href.indexOf('vk.com') !== -1) metrikaGoal('klik_vk');
+  });
+
   /* ---------- Keyboard ---------- */
   document.addEventListener('keydown', function (e) {
     var openModalEl = document.querySelector('.modal.is-open');
