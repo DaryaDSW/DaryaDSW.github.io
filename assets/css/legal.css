@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Diz studio webkos — служебные страницы: политика и 404
+   ========================================================================== */
+
+/* ---------- Текстовая страница (политика) ---------- */
+.legal-page { padding: 132px 0 clamp(56px, 7vw, 88px); }
+.legal { max-width: 900px; margin: 0 auto; }
+
+.legal__head { margin-bottom: 30px; }
+.legal__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.4vw, 2.55rem);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.legal__meta { margin-top: 14px; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+
+.legal__card {
+  padding: clamp(22px, 3.4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(21, 21, 26, 0.66);
+}
+
+.legal h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.06rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 30px 0 10px;
+}
+.legal h2:first-child { margin-top: 0; }
+
+.legal p { color: var(--text-2); font-size: 15.5px; line-height: 1.68; }
+.legal p + p { margin-top: 10px; }
+
+.legal ul {
+  list-style: disc;
+  padding-left: 22px;
+  margin: 10px 0 0;
+  display: grid;
+  gap: 7px;
+}
+.legal li { color: var(--text-2); font-size: 15.5px; line-height: 1.62; }
+.legal li::marker { color: var(--accent); }
+
+.legal a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.legal a:hover { color: var(--text); }
+
+.legal__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 32px;
+  color: var(--text-2);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.legal__back svg { width: 17px; height: 17px; }
+.legal__back:hover { color: var(--accent); }
+
+/* ---------- 404 ---------- */
+.error-page {
+  display: grid;
+  align-items: center;
+  min-height: 74vh;
+  padding: 132px 0 clamp(56px, 7vw, 88px);
+}
+.error-page__inner { max-width: 720px; }
+.error-page__code {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(4.4rem, 15vw, 8.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.error-page__title {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3.4vw, 2.3rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.error-page__text {
+  margin-top: 12px;
+  max-width: 56ch;
+  color: var(--text-2);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+.error-page__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+@media (max-width: 760px) {
+  .legal-page, .error-page { padding-top: 108px; }
+  .legal__card { padding: 20px 18px; }
+  .legal p, .legal li { font-size: 15px; }
+}

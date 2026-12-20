@@ -1077,6 +1077,13 @@ main, .site-header, .footer { position: relative; z-index: 1; }
   flex-wrap: wrap;
 }
 .footer__note { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.footer__legal {
+  color: var(--text-2);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.footer__legal:hover { color: var(--accent); border-color: rgba(240, 180, 99, 0.55); }
 .footer__up {
   color: var(--text-2);
   font-size: 13.5px;
