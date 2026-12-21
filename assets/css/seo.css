@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Diz studio webkos — страница «Реклама в МФЦ: города и цены»
+   Дополняет style.css, mfc.css и ads.css
+   ========================================================================== */
+
+/* ---------- Текстовые блоки ---------- */
+.seo-text { max-width: 940px; }
+.seo-text p,
+.seo-text li {
+  color: var(--text-2);
+  font-size: 15.8px;
+  line-height: 1.72;
+}
+.seo-text p + p { margin-top: 12px; }
+.seo-text h3 {
+  margin: 26px 0 10px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.08rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.seo-text h3:first-child { margin-top: 0; }
+.seo-text ul {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+.seo-text ul li { position: relative; padding-left: 22px; }
+.seo-text ul li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--grad);
+}
+.seo-text a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(240, 180, 99, 0.5);
+}
+.seo-text a:hover { color: var(--text); }
+
+/* ---------- Карточка с фактами ---------- */
+.seo-panel {
+  margin-top: 26px;
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(21, 21, 26, 0.66);
+}
+
+/* ---------- Вопрос-ответ ---------- */
+.seo-faq {
+  display: grid;
+  gap: 14px;
+  max-width: 940px;
+  margin-top: 28px;
+}
+.seo-faq__item {
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(21, 21, 26, 0.66);
+}
+.seo-faq__q {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.seo-faq__a {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 15.5px;
+  line-height: 1.68;
+}
+
+/* ---------- Итоговый блок с кнопками ---------- */
+.seo-cta {
+  display: grid;
+  gap: 18px;
+  padding: clamp(24px, 3.6vw, 44px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(560px 260px at 100% 0%, rgba(240, 180, 99, 0.14), transparent 70%),
+    rgba(21, 21, 26, 0.82);
+}
+.seo-cta__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.seo-cta__title em {
+  font-style: normal;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.seo-cta__text {
+  max-width: 66ch;
+  margin: 0;
+  color: var(--text-2);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+.seo-cta__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.seo-hint {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .seo-faq__item { padding: 18px 18px; }
+  .seo-text p, .seo-text li, .seo-faq__a { font-size: 15px; }
+}
