@@ -201,6 +201,7 @@
       }
     }
     openModal(videoModal);
+    metrikaGoal('prosmotr_rolika');
 
     var playing = vmVideo.play();
     if (playing && typeof playing.catch === 'function') playing.catch(function () {});
