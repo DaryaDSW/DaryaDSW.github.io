@@ -56,6 +56,12 @@
   background: rgba(21, 21, 26, 0.66);
 }
 
+/* ---------- Подзаголовок блока цен ---------- */
+.seo-price-head {
+  margin-top: 8px;
+  margin-bottom: 32px;
+}
+
 /* ---------- Вопрос-ответ ---------- */
 .seo-faq {
   display: grid;
@@ -131,4 +137,5 @@
 @media (max-width: 760px) {
   .seo-faq__item { padding: 18px 18px; }
   .seo-text p, .seo-text li, .seo-faq__a { font-size: 15px; }
+  .seo-price-head { margin-top: 0; margin-bottom: 26px; }
 }
